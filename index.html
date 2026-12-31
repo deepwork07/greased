@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1118" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>GREASED · Airliner landing simulator</title>
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <section id="menu" class="screen">
+      <div class="card">
+        <h1>GREASED</h1>
+        <p class="tag">Grease it on. Land the D777 as smoothly as you can.</p>
+        <div class="menu-top">
+          <label class="field">
+            <span>Pilot name</span>
+            <input id="pilot-name" maxlength="16" placeholder="Your name" autocomplete="nickname" />
+          </label>
+          <div class="fixed-pick">
+            <span>Aircraft · Mode</span>
+            <b>D777 · Landing</b>
+          </div>
+        </div>
+        <div class="section-title">Choose a challenge</div>
+        <div id="challenges" class="challenges"></div>
+        <button id="assists" class="toggle on">🛟 Pilot assists: <b>ON</b> <small>auto-throttle, flare help, auto-brake, auto-steer</small></button>
+        <button id="fly" class="primary">FLY · <span id="fly-label">Calm Day</span></button>
+        <details class="help">
+          <summary>Controls</summary>
+          <div class="help-grid">
+            <div>
+              <h4>Touch</h4>
+              <p><b>Left thumb:</b> throttle lever (drag, or + / −). Detents: IDLE · CLIMB · TOGA.</p>
+              <p><b>Right thumb:</b> stick. Pull down for nose up. Let go and the attitude holds.</p>
+              <p><b>Bottom:</b> rudder slider, BRAKE (wheels on the ground only), flaps, gear, REV.</p>
+            </div>
+            <div>
+              <h4>Keyboard</h4>
+              <p><kbd>S</kbd> nose up (climb) · <kbd>W</kbd> nose down · <kbd>A</kbd>/<kbd>D</kbd> bank left/right</p>
+              <p><kbd>+</kbd>/<kbd>−</kbd> throttle · <kbd>Q</kbd>/<kbd>E</kbd> rudder · <kbd>Space</kbd> brake</p>
+              <p><kbd>F</kbd> flaps down · <kbd>Shift+F</kbd> flaps up · <kbd>G</kbd> gear · <kbd>R</kbd> reverse · <kbd>C</kbd> camera · <kbd>P</kbd> pause</p>
+              <p>Arrow keys also work as the stick.</p>
+            </div>
+          </div>
+          <p class="tip">Tip: keep the green circle on the white blocks near the start of the runway and the magenta diamonds centred. With assists on, the speed, flare and braking are helped for you; just steer.</p>
+        </details>
+        <button id="open-board">🏆 Leaderboard</button>
+        <button id="mute" class="link">Sound: on</button>
+      </div>
+    </section>
+
+    <section id="pause" class="screen">
+      <div class="card small">
+        <h2>Paused</h2>
+        <button id="resume" class="primary">Resume</button>
+        <button id="restart">Restart approach</button>
+        <button id="quit">Main menu</button>
+      </div>
+    </section>
+
+    <section id="result" class="screen">
+      <div class="card">
+        <div id="result-challenge" class="section-title"></div>
+        <h2 id="result-title">LANDED</h2>
+        <p id="result-sub" class="tag"></p>
+        <div id="result-score" class="score-card"></div>
+        <div id="result-rank" class="rank-line"></div>
+        <details class="help" id="result-details">
+          <summary>Touchdown data</summary>
+          <div id="result-rows"></div>
+        </details>
+        <div class="buttons">
+          <button id="retry" class="primary">Retry</button>
+          <button id="result-board">🏆 Leaderboard</button>
+          <button id="to-menu">Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="board" class="screen">
+      <div class="card">
+        <h2>🏆 Leaderboard</h2>
+        <p id="board-scope" class="tag"></p>
+        <div id="board-tabs" class="board-tabs"></div>
+        <div id="board-list" class="board-list"></div>
+        <div class="buttons">
+          <button id="board-back" class="primary">Back</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="loading" class="screen">
+      <div class="loading-box">
+        <div class="spinner"></div>
+        <b>Preparing your flight…</b>
+        <span id="loading-label"></span>
+      </div>
+    </section>
+
+    <div id="error"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
